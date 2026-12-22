@@ -36,8 +36,19 @@ class StandaloneRequireTest < Minitest::Test
     assert_equal '<span class="pk-badge secondary">x</span>', output
   end
 
+  def test_bare_require_does_not_load_the_engine
+    # phlex-rails 3 makes us load Rails::Railtie standalone. The engine must
+    # still stay out: it is gated on Rails::Engine, i.e. a real Rails app.
+    lib = File.expand_path("../lib", __dir__)
+    output = IO.popen(
+      [ RbConfig.ruby, "-I", lib, "-e", 'require "phlex_kit"; print defined?(PhlexKit::Engine).inspect' ],
+      err: [ :child, :out ], &:read
+    )
+    assert_equal "nil", output
+  end
+
   def test_date_is_available_after_require
-    # Phlex 2.4's attribute type-dispatch references Date on every attribute
+    # Phlex < 2.4.3's attribute type-dispatch references Date on every attribute
     # render. A bare `require "phlex_kit"` must have Date available.
     lib = File.expand_path("../lib", __dir__)
     output = IO.popen(

@@ -10,11 +10,12 @@ module Docs
     include Phlex::Rails::Helpers::JavaScriptIncludeTag
     include Phlex::Rails::Helpers::AssetPath
 
-    def initialize(current:)
+    def initialize(current:, page:)
       @current = current
+      @page = page
     end
 
-    def view_template(&block)
+    def view_template
       doctype
       html(data_theme: "dark") do
         head do
@@ -56,7 +57,7 @@ module Docs
               end
             end
             render PhlexKit::SidebarInset.new(class: "docs-main") do
-              yield if block
+              render @page
               render PhlexKit::ToastRegion.new(close_button: true)
             end
           end

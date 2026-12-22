@@ -39,7 +39,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = [ "lib" ]
 
   # HARD dependencies — the mature foundation. NOT phlex-reactive; NOT tailwind_merge.
-  spec.add_dependency "phlex-rails", ">= 2.0", "< 3"
+  spec.add_dependency "phlex-rails", ">= 2.0", "< 4"
   spec.add_dependency "railties",    ">= 7.1", "< 9"
 
   spec.add_development_dependency "propshaft"

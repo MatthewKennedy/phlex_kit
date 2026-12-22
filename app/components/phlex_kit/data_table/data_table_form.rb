@@ -23,10 +23,8 @@ module PhlexKit
 
     def csrf_token
       # In a Rails app, view_context provides a real CSRF token.
-      # Outside Rails (gem tests), fall back to a placeholder.
-      if respond_to?(:helpers, true) && helpers.respond_to?(:form_authenticity_token)
-        helpers.form_authenticity_token
-      elsif respond_to?(:view_context, true) && view_context.respond_to?(:form_authenticity_token)
+      # Outside Rails (gem tests) it is nil — fall back to a placeholder.
+      if view_context.respond_to?(:form_authenticity_token)
         view_context.form_authenticity_token
       else
         "csrf-token-placeholder"

@@ -21,6 +21,8 @@ steps below are validated end-to-end against a fresh `rails new` app.
 ## Prerequisites
 
 - Ruby ≥ 3.2, Rails 7.1–8.x.
+- Phlex 2 or 3. Phlex 3 needs Ruby ≥ 3.3 and Rails ≥ 8.0; on older versions
+  Bundler resolves Phlex 2.
 - **Propshaft** (the default asset pipeline since Rails 8; `sprockets` also works).
 - **importmap-rails** + **stimulus-rails** (the default `rails new` JS setup).
   A stock `rails new myapp` gives you exactly this.

@@ -8,6 +8,6 @@ class DocsController < ApplicationController
   def show
     entry = Docs::Registry.all[params[:id]]
     raise ActionController::RoutingError, "no such component" unless entry
-    render Docs::Layout.new(current: params[:id]) { render entry[:page].new }
+    render Docs::Layout.new(current: params[:id], page: entry[:page].new)
   end
 end

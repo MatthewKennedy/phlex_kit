@@ -13,6 +13,17 @@ module PhlexKit
   # opted into reactivity AND the component includes Phlex::Reactive::Component
   # (which provides the real `on`).
   class BaseComponent < Phlex::HTML
+    # Phlex 3's `new` ignores a content block, and in `render Button.new { "Save" }`
+    # the braces bind to `new` — so the kit's documented call style, and every
+    # component forwarding `&block` into an inner `new`, would silently render
+    # empty. Keep the block, as Phlex 2 does itself.
+    if Phlex::SGML.method_defined?(:with_content)
+      def self.new(*, **, &block)
+        component = super(*, **, &nil)
+        block ? component.with_content(&block) : component
+      end
+    end
+
     # No-op fallback. A reactive component includes Phlex::Reactive::Component,
     # whose own `on` shadows this and returns the real attribute bundle.
     def on(*, **)
@@ -20,6 +31,17 @@ module PhlexKit
     end
 
     private
+
+    # Phlex 3's `mix` joins a Symbol with another token (`type="button submit"`);
+    # Phlex 2 let the later value replace it, which the kit's `type: :button`
+    # defaults rely on. `type` only ever takes one value, so keep the last. Other
+    # attributes keep Phlex 3's joining, which is right for `class:`.
+    def mix(*)
+      super.tap do |attrs|
+        type = attrs[:type]
+        attrs[:type] = type.last if type.is_a?(Array) && type.any?(Symbol)
+      end
+    end
 
     # Fail-loud option lookup with an actionable message. Still a KeyError —
     # the same class a bare VARIANTS.fetch raised — but names the component,

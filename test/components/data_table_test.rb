@@ -68,6 +68,13 @@ class DataTableTest < Minitest::Test
     assert_includes html, %(name="authenticity_token")
   end
 
+  def test_form_uses_the_view_contexts_csrf_token_inside_rails
+    view = Object.new
+    def view.form_authenticity_token = "real-token"
+    html = PhlexKit::DataTableForm.new(action: "/bulk").call(context: { rails_view_context: view }) { "x" }
+    assert_includes html, %(name="authenticity_token" value="real-token")
+  end
+
   def test_pagination_windows_pages_and_disables_edges
     html = render(PhlexKit::DataTablePagination.new(page: 5, per_page: 10, total_count: 200, path: "/r"))
     assert_includes html, "pk-pagination"
