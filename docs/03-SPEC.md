@@ -10,7 +10,7 @@ examples of every pattern below.
 ## 1. Stack & dependencies
 
 - **Ruby** ≥ 3.2, **Rails** 7.1–8.x, **Propshaft** (asset pipeline).
-- Runtime gem deps: `phlex-rails` (>= 2.0, < 3), `railties` (>= 7.1, < 9). **Nothing else** —
+- Runtime gem deps: `phlex-rails` (>= 2.0, < 4), `railties` (>= 7.1, < 9). **Nothing else** —
   no `tailwind_merge`, no `rouge`, no charting gem.
 - JS: `@hotwired/stimulus` only. Controllers must not import other npm packages
   (ruby_ui's `motion`, `@floating-ui/dom`, `maska` are deliberately replaced — see §7).
@@ -177,7 +177,7 @@ Invariants (keep all):
 - **Tests:** one render test per component (class list, fail-loud, attrs pass-through);
   `manifest_test` (every css imported, all `url()` form); `asset_load_path_test`
   (Propshaft guard). Run standalone (no full Rails app): `test_helper` requires
-  `active_support`, `date`, `phlex`, `phlex-rails`, then all component files, and renders
+  `phlex_kit` (which loads everything it needs), then all component files, and renders
   via `component.call`.
 
 ## 9. Remaining components to build (8) — per-component guidance

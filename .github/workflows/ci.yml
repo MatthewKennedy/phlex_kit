@@ -22,6 +22,12 @@ jobs:
 
   system:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        phlex: ["~> 2.4", "~> 3.0"]
+    env:
+      PHLEX_RAILS: ${{ matrix.phlex }}
     steps:
       - uses: actions/checkout@v5
       - uses: ruby/setup-ruby@v1
@@ -38,6 +44,12 @@ jobs:
     strategy:
       matrix:
         ruby: ["3.2", "3.3", "3.4", "4.0"]
+        phlex: ["~> 2.4", "~> 3.0"]
+        exclude:
+          - ruby: "3.2" # Phlex 3 needs Ruby 3.3+
+            phlex: "~> 3.0"
+    env:
+      PHLEX_RAILS: ${{ matrix.phlex }}
     steps:
       - uses: actions/checkout@v5
       - uses: ruby/setup-ruby@v1

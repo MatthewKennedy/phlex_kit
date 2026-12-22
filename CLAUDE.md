@@ -16,6 +16,8 @@ bundle exec rake test:system          # browser suite — Capybara + Cuprite (he
 node --check app/components/phlex_kit/<name>/<name>_controller.js
 bundle exec puma -p 3999 test/dummy/config.ru   # the gallery — visual validation
 gem build phlex_kit.gemspec
+PHLEX_RAILS="~> 2.4" bundle update phlex-rails phlex   # switch Phlex major (keep the
+                                      # variable set when running the suites); unset = newest
 ```
 
 Regenerate the CSS manifest after adding/removing any component CSS:
@@ -110,6 +112,14 @@ File.write(m, header + %(@import url("_tokens.css");\n) + lines.join("\n") + "\n
   gallery section in `test/dummy/app/components/gallery/page.rb`.
 
 ## Gotchas that have already bitten
+
+- **The kit supports Phlex 2 AND 3** — CI runs both. Phlex 3 changed two things
+  the component API rests on, and `BaseComponent` restores them: `new` ignores a
+  content block (`render Button.new { "x" }` binds the braces to `new`, so it
+  rendered empty with no error), and `mix` joins Symbols (`type="button submit"`).
+  Both only cover kit components: a plain `Phlex::HTML` class still loses a
+  block given to `new` on Phlex 3 — pass it to `render(...)` instead. The
+  `helpers` method is gone too; use `view_context`. `phlex_compat_test.rb` pins these.
 
 - **Inline `style:` strings must end with `;`** — Phlex `mix` joins duplicate
   string attrs with a space, so `style: "flex-grow: 30"` + caller
@@ -308,4 +318,5 @@ fails, the manual path still works: `gem build phlex_kit.gemspec` then
 (credentials at `~/.local/share/gem/credentials`, XDG path).
 
 CI (`.github/workflows/ci.yml`) runs lint + suite + a gem-contents assertion
-on Ruby 3.2/3.3/3.4/4.0. Keep it green before tagging.
+on Ruby 3.2/3.3/3.4/4.0,
+against Phlex 2 and 3 (`PHLEX_RAILS`; Phlex 3 needs Ruby 3.3+). Keep it green before tagging.

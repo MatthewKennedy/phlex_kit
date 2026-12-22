@@ -1,13 +1,6 @@
 # frozen_string_literal: true
 
 require "minitest/autorun"
-# ActiveSupport must load before phlex-rails (which references
-# ActiveSupport::SafeBuffer at require time). In a Rails app this is already
-# loaded; the standalone unit suite loads it explicitly.
-require "active_support"
-require "active_support/core_ext/string/output_safety"
-require "phlex"
-require "phlex-rails"
 require "phlex_kit"
 
 # In a Rails app the components autoload via Zeitwerk (engine collapse). For the
@@ -19,7 +12,10 @@ end
 
 module RenderHelper
   # Render a Phlex component to an HTML string without booting a full Rails app.
+  # Phlex 3 escapes ">" in attribute values and Phlex 2 doesn't. HTML parsers
+  # read both the same, so undo it and let the suite assert one spelling
+  # (`click->phlex-kit--x#y`). Text content is left as rendered.
   def render(component)
-    component.call
+    component.call.gsub(/="[^"]*"/) { |attr| attr.gsub("&gt;", ">") }
   end
 end
