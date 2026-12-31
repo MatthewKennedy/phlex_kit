@@ -101,7 +101,9 @@ File.write(m, header + %(@import url("_tokens.css");\n) + lines.join("\n") + "\n
   (calendar — unset means `undefined`, i.e. the runtime's locale, never a
   hardcoded "en-US"), and prose goes through a server-stamped template the
   caller can translate (data_table's `format:`, command's `results_format:`/
-  `no_results_text:`, `%{count}` interpolated). Server-rendered words that the
+  `no_results_text:`, `%{count}` interpolated). A label rendered on a part the
+  caller can't reach is a kwarg with an English default (calendar's
+  `previous_label:`/`next_label:`, sidebar_wrapper's `close_label:`). Server-rendered words that the
   JS later re-renders (calendar's weekday `<th>`s, month `<option>`s) stay
   English as the pre-JS baseline and get relabelled from `Intl` on render —
   don't add parallel `month_names:`-style kwargs for them. English ordinal

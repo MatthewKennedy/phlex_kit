@@ -164,4 +164,12 @@ class SidebarTest < Minitest::Test
     html = render(PhlexKit::SidebarMenuButton.new(tooltip: "Dashboard") { "Dashboard" })
     assert_includes html, %(data-tooltip="Dashboard")
   end
+
+  def test_scrim_label_can_be_translated
+    assert_includes render(PhlexKit::SidebarWrapper.new(collapsible: :icon)), %(aria-label="Close sidebar")
+
+    html = render(PhlexKit::SidebarWrapper.new(collapsible: :icon, close_label: "Menü schließen"))
+    assert_includes html, %(aria-label="Menü schließen")
+    refute_includes html, "Close sidebar"
+  end
 end

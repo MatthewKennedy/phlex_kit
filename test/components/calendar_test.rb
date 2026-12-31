@@ -28,6 +28,17 @@ class CalendarTest < Minitest::Test
     end
   end
 
+  def test_arrow_labels_can_be_translated
+    html = render(PhlexKit::Calendar.new)
+    assert_includes html, %(aria-label="Go to previous month")
+    assert_includes html, %(aria-label="Go to next month")
+
+    html = render(PhlexKit::Calendar.new(previous_label: "Voriger Monat", next_label: "Nächster Monat"))
+    assert_includes html, %(aria-label="Voriger Monat")
+    assert_includes html, %(aria-label="Nächster Monat")
+    refute_includes html, "Go to"
+  end
+
   def test_day_templates_interpolate_and_select
     html = render(PhlexKit::CalendarDays.new)
     assert_includes html, %(data-day="{{day}}")

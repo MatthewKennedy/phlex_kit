@@ -19,7 +19,8 @@ module PhlexKit
   # an Input. `locale:` (a BCP 47 tag) drives every Intl call the controller
   # makes — caption, weekday headers, month dropdown, day accessible names and
   # the EEEE/MMMM format tokens; unset follows the browser. The server-rendered
-  # month/weekday words stay English as the pre-JS baseline. Note the `do`/PPPP
+  # month/weekday words stay English as the pre-JS baseline. Intl has no words
+  # for the arrows, so name them with `previous_label:`/`next_label:`. Note the `do`/PPPP
   # ordinal suffixes (st/nd/rd/th) are an English rule and stay English. Sizing rides --pk-cell-size/--pk-cell-radius (calendar.css).
   class Calendar < BaseComponent
     MODES = { single: "single", range: "range", multiple: "multiple" }.freeze
@@ -29,7 +30,8 @@ module PhlexKit
     def initialize(mode: :single, selected_date: nil, selected_dates: [], range_start: nil, range_end: nil,
                    min_date: nil, max_date: nil, disabled_dates: [], week_numbers: false,
                    caption_layout: :label, from_year: nil, to_year: nil,
-                   input_id: nil, date_format: "yyyy-MM-dd", locale: nil, **attrs)
+                   input_id: nil, date_format: "yyyy-MM-dd", locale: nil,
+                   previous_label: "Go to previous month", next_label: "Go to next month", **attrs)
       @mode = MODES.fetch(mode.to_sym)
       @selected_date = selected_date
       @selected_dates = Array(selected_dates).map(&:to_s)
@@ -46,6 +48,8 @@ module PhlexKit
       @input_id = input_id
       @date_format = date_format
       @locale = locale
+      @previous_label = previous_label
+      @next_label = next_label
       @attrs = attrs
     end
 
@@ -57,8 +61,8 @@ module PhlexKit
           else
             render CalendarTitle.new
           end
-          render CalendarPrev.new
-          render CalendarNext.new
+          render CalendarPrev.new(aria: { label: @previous_label })
+          render CalendarNext.new(aria: { label: @next_label })
         end
         render CalendarBody.new # Where the calendar is rendered (Weekdays and Days)
         render CalendarWeekdays.new(week_numbers: @week_numbers) # Template for the weekdays
